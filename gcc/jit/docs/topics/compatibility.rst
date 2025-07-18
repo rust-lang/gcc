@@ -497,3 +497,12 @@ information:
 ``LIBGCCJIT_ABI_39`` covers the addition of API entrypoints
  * :func:`gcc_jit_block_get_address` 
  * :func:`gcc_jit_block_end_with_indirect_jump`
+
+.. _LIBGCCJIT_ABI_44:
+
+``LIBGCCJIT_ABI_44``
+--------------------
+``LIBGCCJIT_ABI_44`` covers the addition of a function to get the name
+of an lvalue.
+
+ * :func:`gcc_jit_lvalue_get_name`
