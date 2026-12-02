@@ -7323,4 +7323,13 @@ m68k_use_lra_p ()
   return m68k_lra_p;
 }
 
+void
+m68k_asm_output_labelref (FILE *f, const char *name)
+{
+  if (name_needs_quotes (name))
+    asm_fprintf (f, "\"%U%s\"", name);
+  else
+    asm_fprintf (f, "%U%s", name);
+}
+
 #include "gt-m68k.h"
