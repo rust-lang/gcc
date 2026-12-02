@@ -8319,6 +8319,20 @@ recording::jump::clone_into (block_cloner &cloner, block *dest) const
 }
 
 void
+recording::indirect_jump::clone_into (block_cloner &cloner, block *dest) const
+{
+  auto_vec<block *> destinations;
+  unsigned i;
+  block *destination;
+  FOR_EACH_VEC_ELT (m_destinations, i, destination)
+    destinations.safe_push (cloner.remap (destination));
+  dest->end_with_indirect_jump (get_loc (),
+				cloner.clone_rvalue (m_target_address),
+				destinations.length (),
+				destinations.address ());
+}
+
+void
 recording::return_::clone_into (block_cloner &cloner, block *dest) const
 {
   dest->end_with_return (get_loc (), cloner.clone_rvalue (m_rvalue));

@@ -2974,6 +2974,11 @@ public:
 
   void visit_children (rvalue_visitor *) final override {}
 
+  rvalue *clone_rvalue (block_cloner &cloner) final override
+  {
+    return cloner.remap (m_block)->get_address (m_loc);
+  }
+
 private:
   string * make_debug_string () final override;
   void write_reproducer (reproducer &r) final override;
@@ -3308,6 +3313,8 @@ public:
   void replay_into (replayer *r) final override;
 
   vec <block *> get_successor_blocks () const final override;
+
+  void clone_into (block_cloner &cloner, block *dest) const final override;
 
 private:
   string * make_debug_string () final override;
