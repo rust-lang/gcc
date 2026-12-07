@@ -38,6 +38,11 @@ main (int argc, char **argv)
     gcc_jit_target_info_supports_target_dependent_type (info,
 							GCC_JIT_TYPE_INT128_T);
   CHECK_VALUE (supports_128bit_int, 1);
+
+  int supports_bfloat16 =
+    gcc_jit_target_info_supports_target_dependent_type (info,
+							GCC_JIT_TYPE_BFLOAT16);
+  CHECK_VALUE (supports_bfloat16, 1);
   gcc_jit_target_info_release (info);
   gcc_jit_context_release (ctxt);
 
