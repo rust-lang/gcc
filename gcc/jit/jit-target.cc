@@ -50,6 +50,9 @@ jit_target_dependent_types_init ()
   if (float16_type_node != NULL && TYPE_PRECISION (float16_type_node) == 16)
     jit_target_add_supported_target_dependent_type (GCC_JIT_TYPE_FLOAT16);
 
+  if (bfloat16_type_node != NULL && TYPE_PRECISION (bfloat16_type_node) == 16)
+    jit_target_add_supported_target_dependent_type (GCC_JIT_TYPE_BFLOAT16);
+
   if (float32_type_node != NULL && TYPE_PRECISION (float32_type_node) == 32)
     jit_target_add_supported_target_dependent_type (GCC_JIT_TYPE_FLOAT32);
 
