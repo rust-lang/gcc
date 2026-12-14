@@ -680,6 +680,8 @@ const char* fn_attribute_to_string (gcc_jit_fn_attribute attr)
       return "thiscall";
     case GCC_JIT_FN_ATTRIBUTE_SECTION:
       return "section";
+    case GCC_JIT_FN_ATTRIBUTE_NORETURN:
+      return "noreturn";
     case GCC_JIT_FN_ATTRIBUTE_MAX:
       return NULL;
   }
