@@ -5239,6 +5239,7 @@ static const char * const fn_attribute_reproducer_strings[] =
   "GCC_JIT_FN_ATTRIBUTE_X86_THIS_CALL",
   "GCC_JIT_FN_ATTRIBUTE_SECTION",
   "GCC_JIT_FN_ATTRIBUTE_RETAIN",
+  "GCC_JIT_FN_ATTRIBUTE_NORETURN",
 };
 
 std::string
