@@ -4310,6 +4310,8 @@ class rvalue_usage_validator : public recording::rvalue_visitor
   recording::statement *m_stmt;
   recording::lvalue *m_global;
   bool m_has_errors;
+
+  hash_set<recording::rvalue *> m_visited;
 };
 
 /* The trivial constructor for rvalue_usage_validator.  */
@@ -4331,6 +4333,9 @@ rvalue_usage_validator::rvalue_usage_validator (const char *api_funcname,
 void
 rvalue_usage_validator::visit (recording::rvalue *rvalue)
 {
+  if (m_visited.add (rvalue))
+    return;
+
   if (!m_stmt)
     {
       gcc_assert (m_global);
